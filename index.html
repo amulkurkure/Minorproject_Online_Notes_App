@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes | Capture Your Thoughts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary: #ea580c;
+            --primary-hover: #c2410c;
+            --bg-color: #fcfbf9;
+            --text-main: #282828;
+            --text-sub: #666666;
+            --border: #e5e5e5;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Buttons */
+        button { cursor: pointer; border: none; font-family: var(--font-sans); font-weight: 500; transition: all 0.2s; }
+        .btn-primary {
+            background-color: var(--primary); color: white; padding: 0.75rem 1.5rem;
+            border-radius: 8px; display: inline-flex; align-items: center; gap: 8px;
+            box-shadow: var(--shadow-md); font-size: 0.95rem;
+        }
+        .btn-primary:hover { background-color: var(--primary-hover); transform: translateY(-1px); }
+        .btn-secondary {
+            background-color: white; color: var(--text-main); border: 1px solid var(--border);
+            padding: 0.6rem 1.2rem; border-radius: 8px; font-size: 0.9rem;
+        }
+        .btn-secondary:hover { background-color: #f5f5f5; }
+        .icon-btn { background: none; font-size: 1.2rem; color: var(--text-sub); padding: 5px; border-radius: 5px; }
+        .icon-btn:hover { background-color: #fee2e2; color: #dc2626; }
+
+        /* Navbar */
+        .navbar {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.5rem 5%; max-width: 1200px; margin: 0 auto;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; font-family: var(--font-serif); cursor: pointer; }
+        .logo-icon { background: var(--primary); color: white; width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; }
+
+        /* Landing Page */
+        .hero { text-align: center; padding: 4rem 1rem; max-width: 800px; margin: 0 auto; }
+        .pill { background: #fff7ed; color: var(--primary); border: 1px solid #ffedd5; display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-bottom: 1.5rem; }
+        .hero-title { font-family: var(--font-serif); font-size: 3.5rem; line-height: 1.1; margin-bottom: 1.5rem; color: #1a1a1a; }
+        .hero-title .highlight { color: var(--primary); }
+        .hero-sub { color: var(--text-sub); font-size: 1.1rem; max-width: 600px; margin: 0 auto 2rem auto; }
+        
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; max-width: 1100px; margin: 4rem auto; padding: 0 5%; }
+        .feature-card { background: white; padding: 2rem; border-radius: 16px; box-shadow: var(--shadow-sm); text-align: center; transition: transform 0.3s; }
+        .feature-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .icon-box { background: #fff7ed; color: var(--primary); width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-size: 1.2rem; margin: 0 auto 1rem auto; }
+
+        /* App Page */
+        .search-bar { background: #f3f4f6; padding: 0.6rem 1rem; border-radius: 8px; display: flex; align-items: center; gap: 10px; width: 300px; }
+        .search-bar input { border: none; background: transparent; outline: none; width: 100%; font-family: var(--font-sans); }
+        
+        .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; padding: 2rem 5%; max-width: 1200px; margin: 0 auto; }
+        .note-card {
+            background: white; padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow-sm);
+            cursor: pointer; transition: all 0.2s; height: 200px; display: flex; flex-direction: column;
+            border: 1px solid transparent;
+        }
+        .note-card:hover { box-shadow: var(--shadow-md); border-color: #fed7aa; transform: translateY(-2px); }
+        .note-title { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .note-preview { font-size: 0.9rem; color: var(--text-sub); flex-grow: 1; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; }
+        .note-date { font-size: 0.75rem; color: #999; margin-top: 1rem; }
+
+        /* Modal */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.3); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+        .modal { background: white; width: 90%; max-width: 600px; border-radius: 16px; padding: 2rem; box-shadow: var(--shadow-lg); animation: slideUp 0.3s ease-out; }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .input-title { width: 100%; font-size: 1.5rem; font-weight: 700; font-family: var(--font-serif); border: none; outline: none; margin-bottom: 1rem; }
+        .input-body { width: 100%; height: 200px; border: none; outline: none; font-family: var(--font-sans); font-size: 1rem; resize: none; }
+        .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 1rem; }
+        
+        .empty-state { text-align: center; margin-top: 4rem; color: var(--text-sub); }
+    </style>
+</head>
+<body>
+
+    <div id="landing-page">
+        <nav class="navbar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fa-solid fa-book-open"></i></div>
+                <span>Notes</span>
+            </div>
+            <button class="btn-secondary" onclick="goToApp()">Open App <i class="fa-solid fa-arrow-right"></i></button>
+        </nav>
+
+        <header class="hero">
+            <div class="pill">✨ Simple. Elegant. Powerful.</div>
+            <h1 class="hero-title">Capture your thoughts,<br> <span class="highlight">organize your life</span></h1>
+            <p class="hero-sub">A beautifully simple notes app designed for clarity and focus. Write freely, find instantly, and never lose an idea again.</p>
+            <button class="btn-primary" onclick="goToApp()">Start Writing <i class="fa-solid fa-arrow-right"></i></button>
+        </header>
+
+        <section class="features">
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-bolt"></i></div>
+                <h3>Lightning Fast</h3>
+                <p>Create and find notes instantly. No loading, no waiting—just pure productivity.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Private & Secure</h3>
+                <p>Your thoughts are yours alone. Data stays on your device, always protected.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-box"><i class="fa-solid fa-sparkles"></i></div>
+                <h3>Beautifully Simple</h3>
+                <p>A clean, distraction-free interface that lets your ideas take center stage.</p>
+            </div>
+        </section>
+    </div>
+
+    <div id="app-page" class="hidden">
+        <nav class="navbar">
+            <div class="logo" onclick="goToLanding()">
+                <div class="logo-icon"><i class="fa-solid fa-book-open"></i></div>
+                <span>Notes</span>
+            </div>
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" placeholder="Search notes...">
+            </div>
+            <button class="btn-primary" onclick="openModal()">+ New Note</button>
+        </nav>
+
+        <div id="notes-grid" class="notes-grid"></div>
+        
+        <div id="empty-state" class="empty-state hidden">
+            <h3>No notes yet</h3>
+            <p>Click "New Note" to get started.</p>
+        </div>
+    </div>
+
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title">Edit Note</h2>
+                <div class="modal-actions">
+                    <button id="delete-btn" class="icon-btn hidden" onclick="deleteCurrentNote()"><i class="fa-solid fa-trash"></i></button>
+                    <button class="icon-btn" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="note-title-input" placeholder="Note Title..." class="input-title">
+                <textarea id="note-body-input" placeholder="Start writing your thoughts..." class="input-body"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn-primary" onclick="saveNote()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+        
+        // 1. Setup State
+        let notes = [];
+        try {
+            notes = JSON.parse(localStorage.getItem('notes')) || [
+                { id: 1, title: 'Welcome!', body: 'This is your first note. Click to edit.', date: new Date().toLocaleDateString() }
+            ];
+        } catch (e) {
+            notes = [];
+        }
+
+        let currentNoteId = null;
+
+        // 2. Get Elements
+        const landingPage = document.getElementById('landing-page');
+        const appPage = document.getElementById('app-page');
+        const notesGrid = document.getElementById('notes-grid');
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalTitle = document.getElementById('modal-title');
+        const noteTitleInput = document.getElementById('note-title-input');
+        const noteBodyInput = document.getElementById('note-body-input');
+        const deleteBtn = document.getElementById('delete-btn');
+        const searchInput = document.getElementById('searchInput');
+        const emptyState = document.getElementById('empty-state');
+
+        // 3. Navigation
+        function goToApp() {
+            landingPage.classList.add('hidden');
+            appPage.classList.remove('hidden');
+            renderNotes();
+        }
+
+        function goToLanding() {
+            appPage.classList.add('hidden');
+            landingPage.classList.remove('hidden');
+        }
+
+        // 4. Core Functions
+        function renderNotes(query = '') {
+            notesGrid.innerHTML = '';
+            const filtered = notes.filter(n => 
+                n.title.toLowerCase().includes(query.toLowerCase()) || 
+                n.body.toLowerCase().includes(query.toLowerCase())
+            );
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                filtered.forEach(note => {
+                    const card = document.createElement('div');
+                    card.className = 'note-card';
+                    card.onclick = () => openModal(note.id);
+                    card.innerHTML = `
+                        <h3 class="note-title">${note.title || 'Untitled'}</h3>
+                        <p class="note-preview">${note.body || 'No content'}</p>
+                        <span class="note-date">${note.date}</span>
+                    `;
+                    notesGrid.appendChild(card);
+                });
+            }
+        }
+
+        function openModal(id = null) {
+            currentNoteId = id;
+            modalOverlay.classList.remove('hidden');
+            if (id) {
+                const note = notes.find(n => n.id === id);
+                noteTitleInput.value = note.title;
+                noteBodyInput.value = note.body;
+                modalTitle.innerText = "Edit Note";
+                deleteBtn.classList.remove('hidden');
+            } else {
+                noteTitleInput.value = '';
+                noteBodyInput.value = '';
+                modalTitle.innerText = "New Note";
+                deleteBtn.classList.add('hidden');
+            }
+            noteTitleInput.focus();
+        }
+
+        function closeModal() {
+            modalOverlay.classList.add('hidden');
+        }
+
+        function saveNote() {
+            const title = noteTitleInput.value.trim();
+            const body = noteBodyInput.value.trim();
+            if (!title && !body) { closeModal(); return; }
+
+            if (currentNoteId) {
+                const index = notes.findIndex(n => n.id === currentNoteId);
+                notes[index] = { ...notes[index], title, body, date: new Date().toLocaleDateString() };
+            } else {
+                notes.unshift({ id: Date.now(), title, body, date: new Date().toLocaleDateString() });
+            }
+            saveToLocalStorage();
+            renderNotes();
+            closeModal();
+        }
+
+        function deleteCurrentNote() {
+            if (confirm('Delete this note?')) {
+                notes = notes.filter(n => n.id !== currentNoteId);
+                saveToLocalStorage();
+                renderNotes();
+                closeModal();
+            }
+        }
+
+        function saveToLocalStorage() {
+            localStorage.setItem('notes', JSON.stringify(notes));
+        }
+
+        // 5. Event Listeners
+        searchInput.addEventListener('input', (e) => renderNotes(e.target.value));
+        modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
+
+    </script>
+</body>
+</html>
